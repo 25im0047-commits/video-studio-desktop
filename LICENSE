@@ -1,0 +1,92 @@
+VIDEO STUDIO Community License v1.0
+
+Copyright (c) 2026 VIDEO STUDIO copyright holders.
+All rights reserved except as expressly granted below.
+
+1. Scope
+
+“Software” means the VIDEO STUDIO source code and documentation released
+under this License in the official repository, including copies, modified
+versions and builds of that code. “Licensor” means each copyright holder
+granting rights in their contributions. “You” means the individual or
+organization exercising those rights.
+
+This License covers only rights the Licensor can grant. Third-party code,
+models, media, fonts and services remain subject to their own terms.
+Official paid applications supplied separately may have separate terms.
+This License does not entitle You to an official build, updates or support.
+
+2. Free use and private builds
+
+Subject to these conditions, the Licensor grants You a worldwide,
+non-exclusive, royalty-free license to download, study, copy, modify,
+compile, install and run the Software for personal use or for Your own
+organization's internal operations, including commercial video production
+and paid work for clients. You may make backups and share source and builds
+internally with employees acting solely for Your organization. You must
+ensure they follow these conditions. Keep the copyright, license and
+third-party notices with all copies of the Software.
+
+3. Videos and other output
+
+You may use, edit, publish, monetize, license, sell and deliver videos,
+images, audio and other creative output made with the Software, including
+advertisements and commissioned work. The Licensor claims no ownership
+of output merely because You used the Software. No payment, credit,
+watermark or disclosure of source code is required by this License for
+such output. You need not license output under this License.
+
+These permissions do not cover copies of the Software embedded in or
+bundled with output. You are responsible for obtaining any necessary
+rights to inputs and output, including music, fonts, footage, models,
+AI-generated material and other third-party content. This License does
+not guarantee that output is copyrightable or free of third-party claims.
+
+4. Restrictions on providing the Software to others
+
+Except as allowed in Sections 2 and 5 or with separate written permission
+from the relevant rights holders, You may not:
+
+(a) sell, rent, sublicense, distribute or otherwise supply the Software
+    or a substantial portion of it to third parties, in source or binary
+    form, whether for payment or free of charge. This includes modified
+    or renamed builds, installers and copies bundled with other products;
+(b) offer third parties paid access to the Software's editing or generation
+    functions, including through a hosted application, API or subscription,
+    whether charged separately or included in another paid offering; or
+(c) represent an unofficial build as official or endorsed by the Licensor.
+
+Charging for Your work creating or editing videos and delivering the
+result to a client is permitted. Charging clients to operate the Software
+themselves is not. No trademark rights are granted.
+
+5. Repository and legal exceptions
+
+Nothing here limits rights granted independently by applicable law,
+third-party licenses or GitHub's Terms of Service, including rights to
+view and fork the public repository on GitHub. You may submit proposed
+source changes to the official repository through GitHub pull requests.
+You may freely link to the official repository.
+
+6. Termination
+
+Your rights under this License terminate automatically if You violate
+its conditions. Upon termination, stop using the Software and delete
+copies under Your control except as permitted by law. Termination does
+not affect the permissions in Section 3 for output lawfully created
+before termination. Sections 3 through 7 survive termination.
+
+7. Disclaimer and interpretation
+
+To the extent permitted by applicable law, the Software is provided
+“as is”, without express or implied warranties, including merchantability,
+fitness for a particular purpose and non-infringement. To the same extent,
+the Licensor is not liable for damages arising from use of or inability
+to use the Software. Nothing here excludes liability or rights that
+cannot lawfully be excluded.
+
+The English text of this License governs. Translations and summaries
+are provided for convenience only.
+
+Official repository
+https://github.com/25im0047-commits/video-studio-desktop
