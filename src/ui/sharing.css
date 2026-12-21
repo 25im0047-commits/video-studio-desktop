@@ -1,0 +1,99 @@
+.assetScope {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 0;
+  flex: none;
+  min-width: 0;
+}
+.assetScope select {
+  width: auto;
+  flex: 1;
+  max-width: 310px;
+}
+.assetScope .icon {
+  flex: none;
+}
+.assetScope.batch button {
+  min-width: 0;
+}
+.assetScope.batch .primary {
+  padding-inline: 8px;
+}
+.largeAssets.assetBrowser {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(204px, 1fr) minmax(145px, 1fr) minmax(188px, 1fr);
+}
+.largeAssets .assetScope {
+  grid-column: 1/-1;
+  padding: 0;
+  gap: 10px;
+}
+.largeAssets .assetScope select {
+  max-width: 28%;
+}
+.assetBadge {
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-inline: 2px;
+}
+.largeAssets .assetBadge {
+  font-size: 11px;
+}
+.assetTile .assetName {
+  margin-bottom: 2px;
+}
+.assetTile.selected .thumb {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border-color: var(--accent);
+}
+.assetTile .assetCheck {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: var(--paper);
+  accent-color: var(--action);
+  pointer-events: none;
+}
+.grantForm .field,
+.grantForm p {
+  flex-shrink: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.grantForm .field select {
+  flex: 1;
+}
+.shareNames {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.classifyItem {
+  display: grid;
+  grid-template-columns: 24px 1.4fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.classifyItem input {
+  width: 16px;
+  accent-color: var(--action);
+}
+@media (max-height: 740px) {
+  .assetBrowser:not(.largeAssets) .assetScope,
+  .assetBrowser:not(.largeAssets) .libActions,
+  .assetBrowser:not(.largeAssets) .assetFilters {
+    padding-top: 5px;
+  }
+}

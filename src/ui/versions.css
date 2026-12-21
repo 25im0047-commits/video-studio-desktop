@@ -1,0 +1,129 @@
+.versionGrid.visualHistory {
+  grid-template-columns: minmax(255px, 28%) minmax(0, 1fr);
+  height: min(72vh, 740px);
+  gap: 18px;
+}
+.versionGrid.visualHistory aside button {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  text-align: left;
+  gap: 9px;
+  padding: 10px 7px;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  border-radius: 8px;
+  height: auto;
+  align-items: center;
+}
+.versionGrid.visualHistory aside button.active,
+.versionGrid.visualHistory aside button[aria-pressed='true'] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.versionGrid.visualHistory aside button canvas {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: contain;
+  background: #101115;
+  border-radius: 5px;
+}
+.versionGrid.visualHistory aside button b,
+.versionGrid.visualHistory aside button small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.versionGrid.visualHistory aside button b {
+  font-size: 12px;
+  margin: 2px 0;
+}
+.versionGrid.visualHistory aside button span {
+  min-width: 0;
+}
+.versionGrid.visualHistory aside button strong {
+  color: var(--accent);
+}
+.vScreens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.vScreens canvas {
+  display: block;
+  width: 100%;
+  height: clamp(125px, 23vh, 240px);
+  object-fit: contain;
+  background: #0c0c0e;
+  border-radius: 6px;
+}
+.vScreens .row {
+  margin-top: 4px;
+}
+.vScreens small,
+.vTransport small {
+  font-variant-numeric: tabular-nums;
+}
+.vTransport input,
+.vMeta input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.vTransport {
+  margin: 4px 0 10px;
+}
+.vMeta {
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+}
+.vMeta textarea {
+  width: 100%;
+  min-height: 30px;
+  resize: vertical;
+}
+.vMeta p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vCompareHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 9px;
+  align-items: center;
+}
+.vCompareHead select {
+  width: 100%;
+  min-width: 0;
+}
+.vCompareHead > div {
+  min-width: 0;
+}
+.vCompareHead summary {
+  cursor: pointer;
+}
+dialog:has(.visualHistory) .dialogBody {
+  padding: 12px 15px;
+}
+.visualHistory .diffTop {
+  margin-top: 12px;
+}
+
+.versionGrid.visualHistory > .scroll {
+  min-width: 0;
+  scrollbar-gutter: stable;
+  padding-right: 10px;
+}
+.versionGrid.visualHistory aside button small svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+.versionGrid.visualHistory aside button b {
+  white-space: normal;
+  text-wrap: pretty;
+}

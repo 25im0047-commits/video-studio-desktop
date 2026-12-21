@@ -1,0 +1,303 @@
+.contextBar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.contextBar button.active {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  padding-inline: 8px;
+}
+.contextBar button svg {
+  flex-shrink: 0;
+}
+.contextBar button .truncate {
+  flex: 1;
+  text-align: left;
+}
+.contextBody,
+.recordBody,
+.memoryPage.embedded {
+  height: min(570px, calc(92vh - 174px));
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+}
+.recordBody,
+.memoryPage.embedded {
+  height: min(590px, calc(92vh - 116px));
+}
+.contextModes,
+.recordTabs {
+  align-self: stretch;
+  display: flex;
+}
+.contextModes button,
+.recordTabs button {
+  flex: 1;
+  padding-inline: 6px;
+}
+.contextBody small,
+.recordBody small,
+.memoryPage small {
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.referenceGrid {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 14px;
+}
+.referenceGrid.choosing {
+  grid-template-columns: 1.05fr 1fr;
+}
+.contextChoose > .search {
+  flex: none;
+  height: 29px;
+}
+.noteComposer select {
+  flex: none;
+  height: 30px;
+}
+.contextChoose {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.contextChoose .scroll,
+.memoryPage .scroll,
+.recordBody .scroll {
+  min-height: 0;
+  flex: 1;
+}
+.choiceTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.choiceTabs button {
+  font-size: 11px;
+  padding-inline: 7px;
+}
+.referenceChoice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--subline);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.referenceChoice:hover {
+  background: var(--field);
+}
+.referenceChoice small,
+.contextPreview small,
+.recordTurn small {
+  display: block;
+}
+.referenceChoice input[type='checkbox'] {
+  appearance: auto;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--action);
+}
+.contextPreview {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  user-select: text;
+}
+.referenceGroup {
+  padding-block: 11px;
+  overflow-wrap: anywhere;
+}
+.referenceGroup + .referenceGroup {
+  border-top: 1px solid var(--subline);
+}
+.referenceGroup h3 {
+  margin: 0;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+}
+.referenceGroup h3 svg {
+  color: var(--accent);
+}
+.referenceGroup p,
+.memoryItem p,
+.recordLine p {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.referenceGroup small {
+  margin-top: 3px;
+}
+.memoryPage {
+  gap: 16px;
+}
+.memoryTools,
+.autoMemory,
+.memoryMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.memoryTools select {
+  width: 136px;
+}
+.memoryTools input {
+  flex: 1;
+  min-width: 70px;
+  max-width: 245px;
+}
+.autoMemory {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.autoMemory strong {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.autoMemory small {
+  margin-left: 4px;
+}
+.memoryEdit {
+  max-width: 600px;
+  margin: 5px auto;
+}
+.memoryEdit textarea,
+.noteComposer textarea {
+  width: 100%;
+  line-height: 1.7;
+}
+.memoryEdit .field {
+  flex-shrink: 0;
+}
+.memoryMeta {
+  flex-wrap: wrap;
+  font-size: 11.5px;
+}
+.memoryItem {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--subline);
+}
+.memoryItem > .row {
+  flex: none;
+  gap: 5px;
+}
+.memoryMeta b.ok {
+  color: var(--good);
+}
+.memoryMeta b.pending {
+  color: var(--accent);
+}
+.noteComposer {
+  display: flex;
+  gap: 10px;
+  min-height: 92px;
+}
+.noteComposer > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  gap: 8px;
+  justify-content: space-between;
+}
+.recordLine {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--subline);
+  overflow-wrap: anywhere;
+}
+.recordLine summary {
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.9;
+}
+.recordLine .row {
+  gap: 8px;
+}
+.recordLine strong,
+.recordLine b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recordTurn {
+  padding: 8px 16px;
+}
+.recordTurn summary {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--accent);
+}
+.recordTurn p {
+  max-height: 300px;
+  overflow: auto;
+}
+@media (max-width: 1080px) {
+  .memoryTools select {
+    width: 110px;
+  }
+  .memoryTools button {
+    padding-inline: 8px;
+  }
+}
+@media (max-height: 740px) {
+  .chat:has(.contextBar) {
+    gap: 4px;
+  }
+  .chat .sessionBar {
+    padding-top: 4px;
+  }
+  .chat .contextBar button {
+    height: 22px;
+  }
+}
+.chat:has(.contextBar) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chat:has(.contextBar) > .messages {
+  min-height: 94px;
+}
+.chat:has(.contextBar) > .composer,
+.chat:has(.contextBar) > .modelChoice,
+.chat:has(.contextBar) > .sessionBar,
+.chat:has(.contextBar) > .contextBar {
+  flex-shrink: 0;
+}
+@media (max-height: 740px) {
+  .chat .messages .empty {
+    min-height: 0;
+    height: auto;
+    gap: 8px;
+    padding: 8px;
+  }
+  .chat .empty > svg {
+    display: none;
+  }
+  .assetBrowser .empty {
+    height: auto;
+    min-height: 0;
+    gap: 10px;
+    padding: 14px 6px;
+  }
+}

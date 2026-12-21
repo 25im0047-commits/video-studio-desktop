@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.vs-tests/
+.DS_Store
+*.log
+.env*
+resources/asr/
+*.app/
+*.dmg
+*.pkg
+*.asar
+*.zip
+*.icns

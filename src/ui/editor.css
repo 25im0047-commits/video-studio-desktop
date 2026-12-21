@@ -1,0 +1,800 @@
+/* Editor shell */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  background: var(--well);
+  overflow: hidden;
+}
+.topbar,
+.homeTop,
+.viewerTop,
+.transport,
+.sideTabs,
+.libTabs,
+.tools,
+.seqSelect,
+.laneHead,
+.modelTools,
+.transportBtns,
+.transport .right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.topbar,
+.homeTop,
+.rail,
+.viewerTop,
+.sideTabs {
+  -webkit-app-region: drag;
+}
+.topbar {
+  height: 50px;
+  flex: none;
+  background: var(--panel);
+  padding: 0 12px 0 85px;
+  border-bottom: 1px solid var(--well);
+}
+.topbar .primary {
+  margin-left: 6px;
+}
+.saveState {
+  margin: 0 5px;
+  white-space: nowrap;
+}
+.projectStrip {
+  display: flex;
+  align-items: center;
+  max-width: 45%;
+  -webkit-app-region: no-drag;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 5px;
+  padding: 3px 0;
+}
+.projectTab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: min(216px, 100%);
+  height: 34px;
+  padding-right: 4px;
+  border: 1px solid color-mix(in srgb, var(--muted) 48%, var(--panel));
+  background: var(--surface);
+  border-radius: 7px;
+}
+.projectTab:hover {
+  border-color: var(--muted);
+}
+.projectTab.current {
+  background: var(--tint);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.projectTab button:first-child,
+.projectTab button:first-child:not(:disabled):hover {
+  background: transparent;
+  flex: 1;
+  color: var(--soft);
+  padding: 0 7px 0 10px;
+}
+.projectTab.current button:first-child {
+  color: var(--accent);
+  font-weight: 650;
+}
+.projectTab button.small {
+  width: 23px;
+  height: 23px;
+  color: var(--muted);
+}
+.projectTab .dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+.projectTab .dot.failed {
+  background: var(--warn);
+}
+.tabProgress {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.tabPicker {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-left: 4px;
+  width: 28px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--button);
+}
+.tabPicker:hover {
+  background: var(--hover);
+}
+.tabPicker:focus-within {
+  outline: 2px solid var(--accent);
+}
+.tabPicker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.editArea {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.handle {
+  cursor: col-resize;
+  transition: background-color 0.14s;
+  z-index: 3;
+}
+.handle.bottom {
+  cursor: row-resize;
+  height: 5px;
+  flex: none;
+}
+.handle:hover {
+  background: var(--action);
+}
+.side,
+.library,
+.timeline,
+.viewer {
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.sideTabs,
+.viewerTop {
+  height: 40px;
+  flex: none;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--line);
+  gap: 5px;
+}
+.sideTabs button {
+  background: transparent;
+  color: var(--muted);
+  height: 28px;
+  padding: 0 9px;
+  gap: 5px;
+}
+.sideTabs button.active {
+  color: var(--accent);
+  background: var(--tint);
+}
+.viewer {
+  container: monitor / inline-size;
+}
+.viewerTop {
+  background: var(--rail);
+  padding: 0 10px 0 4px;
+  gap: 3px;
+  border-bottom: 0;
+}
+.viewerTop .subtle {
+  font-size: 11px;
+  font-weight: 450;
+  height: 24px;
+  padding: 0 8px;
+}
+.viewerTop select {
+  height: 24px;
+  flex: none;
+  padding: 0 4px;
+  font-size: 11px;
+  background: var(--button);
+}
+.monitor {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: light-dark(#d6d7dc, #141518);
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+.stage {
+  flex: none;
+  position: relative;
+  box-shadow: 0 2px 18px #0002;
+  touch-action: none;
+}
+.stage > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.safety,
+.safety i,
+.guides,
+.guides i {
+  position: absolute;
+  inset: 5%;
+  pointer-events: none;
+  border: 1px dashed #fffd;
+  mix-blend-mode: difference;
+}
+.guides {
+  inset: 0 33.33%;
+  border-block: 0;
+}
+.guides i {
+  inset: 33.33% -100%;
+  border-inline: 0;
+}
+.selection {
+  position: absolute;
+  outline: 1.5px solid #aa99ff;
+  box-shadow: inset 0 0 0 1px #0002;
+  pointer-events: none;
+}
+.selection b {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #715ae6;
+  pointer-events: all;
+}
+.selection .tl,
+.selection .bl {
+  left: -5px;
+}
+.selection .tr,
+.selection .br {
+  right: -5px;
+}
+.selection .tl,
+.selection .tr {
+  top: -5px;
+}
+.selection .bl,
+.selection .br {
+  bottom: -5px;
+}
+.selection .tl,
+.selection .br {
+  cursor: nwse-resize;
+}
+.selection .bl,
+.selection .tr {
+  cursor: nesw-resize;
+}
+.selection .turn {
+  left: calc(50% - 10px);
+  bottom: -32px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #423893;
+  cursor: grab;
+}
+.gizmo {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  left: calc(50% - 60px);
+  top: calc(50% - 60px);
+  filter: drop-shadow(0 1px 2px #0007);
+}
+.gizmo path {
+  pointer-events: stroke;
+  cursor: move;
+}
+.modelTools,
+.previewError {
+  position: absolute;
+  bottom: 10px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 3px 12px #0002;
+}
+.modelTools button {
+  background: transparent;
+}
+.modelTools button.active {
+  background: var(--tint);
+}
+.previewError {
+  max-width: 96%;
+  white-space: normal;
+  overflow: auto;
+  color: var(--warn);
+  height: auto;
+  max-height: 50%;
+  padding: 9px;
+}
+.transport {
+  position: relative;
+  height: 46px;
+  flex: none;
+  padding: 0 12px;
+  justify-content: space-between;
+  background: var(--rail);
+}
+.transportBtns {
+  gap: 6px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.transport .play {
+  width: 30px;
+  height: 30px;
+  color: var(--text);
+}
+.transport .play svg {
+  fill: currentColor;
+  width: 18px;
+  height: 18px;
+}
+.readout code,
+.rulerCap code {
+  font-size: 11.5px;
+  font-family: var(--mono);
+  letter-spacing: -0.2px;
+}
+.readout small {
+  font-size: 11px;
+  letter-spacing: -0.25px;
+  font-family: var(--mono);
+}
+.viewer.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: #000;
+}
+.viewer.fullscreen .viewerTop {
+  display: none;
+}
+.viewer.fullscreen .monitor {
+  background: #050505;
+}
+@container monitor (max-width:590px) {
+  .readout small {
+    display: none;
+  }
+  .transportBtns {
+    gap: 1px;
+  }
+}
+@container monitor (max-width:420px) {
+  .viewerTop .subtle {
+    font-size: 10px;
+  }
+  .viewerTop {
+    gap: 0;
+  }
+  .transport {
+    padding: 0 5px;
+  }
+  .readout code {
+    font-size: 10px;
+  }
+  .transport .right {
+    gap: 0;
+  }
+  .modelTools button {
+    padding: 0 4px;
+  }
+  .transportBtns {
+    left: 52%;
+  }
+}
+/* Timeline geometry shared with Timeline.tsx */
+.dock {
+  flex: none;
+  min-height: 0;
+}
+.timeline {
+  height: 100%;
+  --tracks: light-dark(#fafafa, #191a1e);
+  --ruler: light-dark(#edeef3, #202126);
+  --track-head: light-dark(#f5f6f9, #222328);
+  --selected: light-dark(#e9ebf4, #2b2d36);
+}
+.tools {
+  height: 42px;
+  gap: 3px;
+  flex: none;
+  padding-right: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seqSelect {
+  width: 184px;
+  flex: none;
+  padding: 0 8px 0 10px;
+  margin-right: 5px;
+  border-right: 1px solid var(--line);
+}
+.seqSelect select {
+  background: none;
+  font-weight: 600;
+  padding-left: 3px;
+  height: 25px;
+}
+.tools .zoom {
+  flex: none;
+  width: clamp(70px, 9vw, 160px);
+}
+.scrollTimeline {
+  flex: 1;
+  overflow: auto;
+  background: var(--tracks);
+  overscroll-behavior: contain;
+  position: relative;
+  isolation: isolate;
+}
+.trackCanvas {
+  position: relative;
+  overflow: clip;
+}
+.lane,
+.ruler {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  border-bottom: 1px solid var(--subline);
+}
+.ruler {
+  height: 30px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ruler);
+  border-color: var(--line);
+}
+.rulerCap,
+.laneHead {
+  position: sticky;
+  left: 0;
+  width: 184px;
+  flex: none;
+  z-index: 7;
+  background: var(--track-head);
+  border-right: 1px solid var(--line);
+  padding: 0 4px 0 8px;
+  gap: 2px;
+}
+.rulerCap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 12;
+  background: var(--ruler);
+}
+.rulerCap code {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.laneHead {
+  font-size: 11.5px;
+  color: var(--soft);
+}
+.trackNo {
+  font: 10px var(--mono);
+  color: var(--sub);
+  flex: none;
+  margin-right: 3px;
+}
+.laneHead .spacer {
+  min-width: 0;
+  flex: 1 1 0 !important;
+}
+.laneHead button.icon.small {
+  width: 18px;
+  height: 22px;
+  color: var(--muted);
+  padding: 0;
+}
+.laneHead button.icon.small.active {
+  background: var(--tint);
+  color: var(--accent);
+}
+.laneHead button.icon.small:not(:disabled):hover {
+  color: var(--text);
+}
+.lane.target .laneHead {
+  background: var(--selected);
+  color: var(--text);
+}
+.lane.target .trackNo {
+  color: var(--accent);
+}
+.laneBody,
+.measures {
+  flex: 1;
+  position: relative;
+  touch-action: none;
+}
+.measures {
+  cursor: text;
+}
+.lane.target .laneBody {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.lane.locked .laneBody {
+  opacity: 0.5;
+}
+.laneBody.over {
+  outline: 1.5px solid var(--accent);
+  outline-offset: -2px;
+}
+.tick {
+  position: absolute;
+  inset-block: 0;
+  padding: 3px 0 0 5px;
+  white-space: nowrap;
+  color: var(--muted);
+  font: 10px/15px var(--mono);
+  letter-spacing: -0.15px;
+  pointer-events: none;
+}
+.tick:before,
+.tick i {
+  content: '';
+  position: absolute;
+  width: 1px;
+  background: var(--sub);
+  bottom: 0;
+  left: 0;
+  height: 10px;
+}
+.tick i {
+  height: 4px;
+  left: 25%;
+  opacity: 0.6;
+}
+.tick i:nth-of-type(2) {
+  left: 50%;
+  height: 6px;
+}
+.tick i:last-child {
+  left: 75%;
+}
+.inout {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, var(--action) 20%, transparent);
+  border-inline: 1px solid var(--accent);
+}
+.marker {
+  position: absolute;
+  bottom: 0;
+  height: 15px;
+  width: 14px;
+  padding: 0;
+  color: #cf9d18;
+  background: none;
+  border-radius: 0;
+  transform: translateX(-2px);
+}
+.marker svg {
+  fill: #ffc947;
+}
+.clip {
+  --clip: #586290;
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 5px;
+  cursor: grab;
+  color: #fff;
+  background: var(--clip);
+  box-shadow: inset 0 0 0 1px #ffffff13;
+  touch-action: none;
+}
+.clip:hover {
+  filter: brightness(1.11);
+}
+.clip.text,
+.clip.subtitle {
+  --clip: #7955be;
+}
+.clip.shape,
+.clip.code {
+  --clip: #5558b1;
+}
+.clip.model,
+.clip.scene {
+  --clip: #275d90;
+}
+.clip.video,
+.clip.image {
+  --clip: #196792;
+}
+.clip.audio {
+  --clip: #146f67;
+}
+.clip.adjust,
+.clip.effect,
+.clip.transition {
+  --clip: #aa542e;
+}
+.clip.light,
+.clip.camera {
+  --clip: #86633e;
+}
+.clip > span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 11.5px;
+  line-height: 18px;
+  white-space: nowrap;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  height: 21px;
+  padding: 1px 8px 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.clip .film {
+  position: absolute;
+  inset: 20px 0 0;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  opacity: 0.82;
+  pointer-events: none;
+}
+.clip .wave {
+  position: absolute;
+  inset: 18px 0 0;
+  height: calc(100% - 19px);
+  display: block;
+  color: #82ead3;
+  pointer-events: none;
+}
+.clip.selected {
+  outline: 2px solid light-dark(#4c3cdf, #fff);
+  outline-offset: -2px;
+  z-index: 2;
+  box-shadow: 0 0 0 1px #0005;
+}
+.clip.grouped {
+  border-bottom: 2px solid #77deff;
+}
+.trim {
+  position: absolute;
+  inset-block: 0;
+  width: 7px;
+  cursor: ew-resize;
+  z-index: 4;
+}
+.trim.left {
+  left: 0;
+}
+.trim.right {
+  right: 0;
+}
+.clip.selected .trim {
+  background: #fffd;
+  width: min(8px, 25%);
+}
+.clip.selected .trim:after {
+  content: '';
+  position: absolute;
+  inset: 32% 3px;
+  border-radius: 2px;
+  background: #262537bd;
+}
+.clip.selected > span {
+  padding-inline: 12px;
+}
+.clip > span > span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.clip:not(.selected) .trim:hover {
+  background: #fffa;
+}
+.keyDot {
+  width: 6px;
+  height: 6px;
+  display: block;
+  position: absolute;
+  bottom: 5px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #ffe2a2;
+  border: 1px solid #35273555;
+  pointer-events: none;
+}
+.marquee {
+  background: #8876fa30;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+}
+.snapLine,
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--head);
+  width: 1.5px;
+  z-index: 11;
+  pointer-events: none;
+}
+.snapLine {
+  background: #40d0d2;
+  width: 1px;
+  z-index: 4;
+}
+.playhead b {
+  position: sticky;
+  display: block;
+  top: 0;
+  margin-left: -6px;
+  width: 14px;
+  height: 17px;
+  background: var(--head);
+  border-radius: 3px 3px 1px 1px;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+@media (max-width: 1120px) {
+  .tools {
+    gap: 1px;
+  }
+  .tools button.icon {
+    width: 28px;
+  }
+  .topbar {
+    gap: 1px;
+  }
+  .saveState {
+    display: none;
+  }
+  .topbar .projectStrip {
+    max-width: 34%;
+  }
+}
+
+.stage > canvas.surfaceMask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.52;
+  visibility: hidden;
+}
+.paint .faceCount {
+  flex: 1;
+  min-width: 22px;
+  font-variant-numeric: tabular-nums;
+}

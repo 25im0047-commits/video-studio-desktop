@@ -1,0 +1,591 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "number",
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "created": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      ]
+    },
+    "updated": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "default": "active",
+      "type": "string",
+      "enum": [
+        "active",
+        "archive",
+        "trash"
+      ]
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+      }
+    },
+    "active": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "sequences": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 8192
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 8192
+          },
+          "fps": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "bg": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "tracks": {
+            "minItems": 1,
+            "maxItems": 256,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "mute": {
+                  "type": "boolean"
+                },
+                "solo": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "clips": {
+            "maxItems": 50000,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "track": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "video",
+                    "image",
+                    "audio",
+                    "text",
+                    "subtitle",
+                    "shape",
+                    "model",
+                    "scene",
+                    "camera",
+                    "light",
+                    "effect",
+                    "transition",
+                    "adjust",
+                    "code"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "len": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000000
+                },
+                "asset": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "offset": {
+                  "default": 0,
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "phase": {
+                  "default": 0,
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                "speed": {
+                  "default": 1,
+                  "type": "number",
+                  "minimum": 0.0625,
+                  "maximum": 16
+                },
+                "codeSpace": {
+                  "type": "object",
+                  "properties": {
+                    "w": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100000000
+                    },
+                    "h": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100000000
+                    },
+                    "fps": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 240
+                    }
+                  },
+                  "required": [
+                    "w",
+                    "h",
+                    "fps"
+                  ],
+                  "additionalProperties": false
+                },
+                "sourceLayout": {
+                  "type": "object",
+                  "properties": {
+                    "w": {
+                      "type": "integer",
+                      "minimum": 16,
+                      "maximum": 8192
+                    },
+                    "h": {
+                      "type": "integer",
+                      "minimum": 16,
+                      "maximum": 8192
+                    },
+                    "fps": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 240
+                    }
+                  },
+                  "required": [
+                    "w",
+                    "h",
+                    "fps"
+                  ],
+                  "additionalProperties": false
+                },
+                "group": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "p": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^(?!(?:constructor|prototype|__proto__)$)[\\w.-]{1,100}$"
+                  },
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": -100000000,
+                        "maximum": 100000000
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 50000
+                      }
+                    ]
+                  }
+                },
+                "keys": {
+                  "default": {},
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^(?!(?:constructor|prototype|__proto__)$)[a-zA-Z0-9_.-]{1,100}$"
+                  },
+                  "additionalProperties": {
+                    "maxItems": 10000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "f": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100000000
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": -100000000,
+                          "maximum": 100000000
+                        },
+                        "e": {
+                          "default": "smooth",
+                          "type": "string",
+                          "enum": [
+                            "linear",
+                            "in",
+                            "out",
+                            "smooth",
+                            "spring",
+                            "bounce",
+                            "hold",
+                            "bezier"
+                          ]
+                        },
+                        "curve": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "number",
+                              "minimum": -100000000,
+                              "maximum": 100000000
+                            },
+                            {
+                              "type": "number",
+                              "minimum": -100000000,
+                              "maximum": 100000000
+                            },
+                            {
+                              "type": "number",
+                              "minimum": -100000000,
+                              "maximum": 100000000
+                            },
+                            {
+                              "type": "number",
+                              "minimum": -100000000,
+                              "maximum": 100000000
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 4,
+                          "maxItems": 4
+                        }
+                      },
+                      "required": [
+                        "f",
+                        "v",
+                        "e"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "code": {
+                  "type": "string",
+                  "maxLength": 400000
+                },
+                "params": {
+                  "maxItems": 128,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "range",
+                          "number",
+                          "color",
+                          "text",
+                          "checkbox",
+                          "select",
+                          "asset",
+                          "vector",
+                          "curve"
+                        ]
+                      },
+                      "min": {
+                        "type": "number",
+                        "minimum": -100000000,
+                        "maximum": 100000000
+                      },
+                      "max": {
+                        "type": "number",
+                        "minimum": -100000000,
+                        "maximum": 100000000
+                      },
+                      "step": {
+                        "type": "number",
+                        "minimum": -100000000,
+                        "maximum": 100000000
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "label",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "parts": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^\\d{1,8}$"
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^(?!(?:constructor|prototype|__proto__)$)[\\w.-]{1,100}$"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": -100000000,
+                          "maximum": 100000000
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 50000
+                        }
+                      ]
+                    }
+                  }
+                },
+                "faces": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^\\d{1,8}:\\d{1,9}$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^#[\\da-fA-F]{6}$"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "track",
+                "kind",
+                "name",
+                "start",
+                "len",
+                "offset",
+                "phase",
+                "speed",
+                "p",
+                "keys"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "markers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "f": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                }
+              },
+              "required": [
+                "f",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "range": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "w",
+          "h",
+          "fps",
+          "bg",
+          "tracks",
+          "clips",
+          "markers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "brand": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "model": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 50000
+    },
+    "render": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?!(?:constructor|prototype|__proto__)$)[\\w.-]{1,100}$"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": -100000000,
+            "maximum": 100000000
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string",
+            "maxLength": 50000
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "rev",
+    "name",
+    "created",
+    "updated",
+    "status",
+    "tags",
+    "active",
+    "sequences"
+  ],
+  "additionalProperties": false,
+  "title": "VIDEO STUDIO / Project v2",
+  "description": "Normalized project.json. Validate references, track membership, ranges and key uniqueness with parseProject. See DATA_SCHEMA.md."
+}

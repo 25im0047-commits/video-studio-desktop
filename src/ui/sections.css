@@ -1,0 +1,113 @@
+.projectGroup {
+  padding: 2px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+.projectGroup.dragTarget {
+  outline: 2px solid var(--accent);
+  background: var(--tint);
+}
+.projectGroup > header {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--subline);
+}
+.projectGroup > header button {
+  background: transparent;
+  color: var(--muted);
+}
+.projectGroup > header button:not(:disabled):hover {
+  background: var(--field);
+  color: var(--text);
+}
+.projectGroup > header .groupCaption {
+  justify-content: flex-start;
+  color: var(--text);
+  font-size: 14px;
+  min-width: 0;
+  opacity: 1;
+  gap: 7px;
+  padding-inline: 3px 8px;
+}
+.groupCaption strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.groupCaption svg {
+  flex-shrink: 0;
+}
+.groupCaption span {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sectionForm .field {
+  flex-shrink: 0;
+}
+.sectionForm .field > span {
+  width: 84px;
+}
+.sectionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.sectionForm p,
+.emptyGroup {
+  color: var(--soft);
+  line-height: 1.75;
+}
+.sectionForm .field > div > input,
+.sectionForm textarea {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.sectionForm textarea {
+  min-height: 120px;
+  line-height: 1.6;
+}
+.sectionOptions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.sectionOptions.sectionPalette > button {
+  color: white;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  padding: 0;
+}
+.sectionOptions.sectionPalette .color {
+  margin-inline-start: 5px;
+}
+.projectTools.groupFilter select:first-of-type {
+  max-width: 145px;
+}
+.projectTools.groupFilter .search {
+  flex: 1;
+  width: 100px;
+  min-width: 70px;
+}
+button.destructive {
+  color: white;
+  background: #bf393e;
+}
+button.destructive:hover {
+  background: #aa282e;
+}
+@media (max-width: 1100px) {
+  .projectTools.groupFilter {
+    gap: 5px;
+  }
+  .projectTools.groupFilter select:first-of-type {
+    max-width: 112px;
+  }
+}

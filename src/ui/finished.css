@@ -1,0 +1,231 @@
+.projectTools.movieBar select {
+  max-width: 170px;
+}
+.movieSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(286px, 32%, 440px);
+  flex: 1;
+  min-height: 0;
+}
+.movieSplit.few {
+  grid-template-columns: clamp(218px, 34%, 395px) minmax(0, 1fr);
+}
+.movieSplit.few .movieGrid {
+  grid-template-columns: 1fr;
+}
+.movieSplit.few .movieAside {
+  container: selection / inline-size;
+}
+.movieSplit.few .jobPlayer {
+  width: 100%;
+  max-height: min(46vh, 56.25cqi);
+  min-height: 0;
+}
+.movieSplit.few .jobPlayer video,
+.movieSplit.few .jobPlayer img {
+  max-height: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.movieGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 22px 16px;
+  align-content: start;
+  padding: 4px 22px 24px 4px;
+}
+.movieCard {
+  position: relative;
+  isolation: isolate;
+}
+.movieChoose,
+.movieChoose:not(:disabled):hover {
+  display: block;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  background: none;
+}
+.movieChoose b {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  display: block;
+  text-overflow: ellipsis;
+  padding: 8px 1px 2px;
+}
+.movieChoose > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.movieChoose > span small {
+  flex-shrink: 0;
+}
+.movieChoose > span small:first-child {
+  flex-shrink: 1;
+}
+.moviePoster {
+  position: relative;
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #131419;
+  color: #fff;
+  cursor: grab;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.movieChoose:hover .moviePoster {
+  box-shadow: 0 0 0 2px var(--sub);
+}
+.movieCard.selected .moviePoster {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.moviePoster img,
+.moviePoster video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.moviePoster time,
+.movieCard button.heart {
+  position: absolute;
+  right: 7px;
+  color: white;
+  background: #14141acc;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.movieCard button.heart {
+  top: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.movieCard button.heart:hover {
+  background: #2b2b34;
+}
+.heart[aria-pressed='true'] svg {
+  fill: #ff627c;
+  color: #ff627c;
+}
+.moviePoster time {
+  bottom: 7px;
+  padding: 1px 5px;
+}
+.movieAside {
+  border-left: 1px solid var(--line);
+  padding: 3px 3px 24px 22px;
+}
+.movieAside h3 {
+  margin: 14px 0 4px;
+  overflow-wrap: anywhere;
+}
+.movieAside .jobPlayer {
+  min-height: 90px;
+}
+.movieAside .row {
+  gap: 3px;
+}
+.relink {
+  background: var(--panel);
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.relink p {
+  color: var(--warn);
+  margin: 0 0 8px;
+}
+.movieAside .facts {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  margin: 14px 0;
+}
+.movieAside .facts > div {
+  display: grid;
+  grid-template-columns: minmax(85px, 1fr) 2fr;
+  align-items: baseline;
+  gap: 10px;
+}
+.movieAside .facts dt {
+  color: var(--muted);
+}
+.movieAside .facts dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+  user-select: text;
+  margin: 0;
+}
+.finalLink {
+  margin-top: 6px;
+}
+@media (max-width: 1130px) {
+  .movieGrid {
+    grid-template-columns: repeat(auto-fill, minmax(min(178px, 100%), 1fr));
+    gap: 18px 12px;
+  }
+  .projectTools.movieBar select {
+    max-width: 133px;
+  }
+  .movieAside {
+    padding-left: 14px;
+  }
+}
+@media (max-height: 710px) {
+  .rail .spacer {
+    min-height: 6px;
+  }
+  .rail nav button {
+    height: 29px;
+  }
+  .rail hr {
+    margin: 6px;
+  }
+}
+.projectTools.movieBar select:first-of-type {
+  max-width: 170px;
+}
+@media (max-width: 1050px) {
+  .projectTools.movieBar .search {
+    flex: 1;
+  }
+  .projectTools.movieBar select:first-of-type {
+    max-width: 152px;
+  }
+  .projectTools.movieBar select:last-of-type {
+    max-width: 112px;
+  }
+  .projectTools.movieBar .spacer {
+    display: none;
+  }
+}
+.autoFinal {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--soft);
+  gap: 6px;
+}
+
+@container selection (min-width: 525px) {
+  .movieAside .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px clamp(26px, 6cqi, 44px);
+  }
+  .movieAside .facts > div {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}

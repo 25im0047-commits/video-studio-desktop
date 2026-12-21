@@ -1,0 +1,466 @@
+/* Space figures are decimal and use the same tabular numerals as the editor. */
+.disk {
+  container: disk / inline-size;
+}
+.disk button {
+  font-variant-numeric: tabular-nums;
+}
+.diskSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.diskSummary > button {
+  flex-direction: column;
+  white-space: normal;
+  height: auto;
+  gap: 1px;
+  align-items: flex-start;
+  background: none;
+  text-align: left;
+  padding: 5px 9px;
+  margin-inline: -9px 9px;
+}
+.diskSummary > button > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--soft);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.diskSummary > button > span svg {
+  color: var(--muted);
+}
+.diskSummary > button strong {
+  font-size: clamp(21px, 2.6cqi, 32px);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.disk small,
+.diskSweep > button.small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.diskSweep {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.diskSweep > button.primary {
+  height: 34px;
+}
+.diskSweep > button.small {
+  display: flex;
+  background: none;
+}
+.diskChart {
+  height: 20px;
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--field);
+  flex: none;
+}
+.diskChart button {
+  height: 100%;
+  padding: 0;
+  min-width: 0;
+  border-radius: 0;
+}
+.diskChart button:hover {
+  filter: brightness(1.12);
+}
+.diskChart button:focus-visible {
+  outline-offset: -3px;
+}
+.diskLegend {
+  display: flex;
+  align-items: center;
+  padding: 9px 0 21px;
+  gap: clamp(7px, 1.2cqi, 22px);
+}
+.diskLegend button {
+  flex: 0 1 auto;
+  gap: 5px;
+  padding: 0 4px;
+  height: 23px;
+  color: var(--soft);
+  font-size: 11px;
+  min-width: 0;
+  line-height: 1.5;
+  background: none;
+}
+.diskLegend button:last-child,
+.diskLegend b {
+  flex: none;
+  font-weight: 500;
+}
+.diskLegend b {
+  color: var(--muted);
+}
+.diskLegend i,
+.disk > footer i,
+.diskDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sub);
+  flex: none;
+}
+.diskDot {
+  background: var(--warn);
+  margin-left: auto;
+}
+.diskWaiting,
+.diskNote,
+.diskResult,
+.diskBanner,
+.diskTabs,
+.diskTools,
+.disk > footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.diskWaiting {
+  height: 60%;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.diskResult,
+.diskBanner {
+  min-height: 30px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.diskResult {
+  max-height: 92px;
+  overflow: auto;
+  background: color-mix(in srgb, var(--good) 9%, transparent);
+  color: var(--good);
+}
+.diskResult.warn,
+.diskBanner,
+button.diskAlert,
+.topbar button.diskAlert.icon {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 9%, transparent);
+}
+.diskSummary .diskWarn strong,
+.diskSummary .diskWarn > span svg {
+  color: var(--warn);
+}
+.diskTabs {
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.diskTabs button:not(.icon) {
+  height: 35px;
+  background: none;
+  color: var(--muted);
+  padding: 0 10px;
+  border-radius: 3px 3px 0 0;
+  margin-bottom: -1px;
+}
+.diskTabs button:not(.icon):hover {
+  background: var(--panel);
+}
+.diskTabs button.active:not(.icon) {
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 -1px var(--accent);
+  background: none;
+}
+.diskTools {
+  height: 50px;
+  padding: 10px 0;
+}
+.diskTools select,
+.diskTools .search {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 164px;
+  height: 26px;
+  font-size: 12px;
+}
+.diskTools .search {
+  flex: 1;
+  max-width: none;
+  width: 8em;
+}
+.diskTools .active {
+  max-width: 28%;
+}
+.diskList {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+}
+.diskGroup,
+.diskFile,
+.diskHistory details {
+  width: 100%;
+  height: 42px;
+  background: none;
+  color: var(--text);
+  border: 0;
+  border-bottom: 1px solid var(--subline);
+  border-radius: 0;
+}
+.diskGroup {
+  display: grid;
+  grid-template-columns: minmax(160px, 29%) 70px minmax(0, 1fr) 105px 15px;
+  gap: 14px;
+  padding: 0 9px;
+  text-align: left;
+}
+.diskGroup > i,
+.diskGroup > i i {
+  display: block;
+  background: var(--field);
+  height: 7px;
+  border-radius: 2px;
+}
+.diskGroup > i i {
+  transition: width 0.22s;
+}
+.diskGroup small,
+.diskGroup b {
+  text-align: right;
+}
+.diskGroup b {
+  font-weight: 550;
+}
+.diskGroup svg,
+.diskFile svg {
+  color: var(--muted);
+}
+.diskGroup:hover:not(:disabled),
+.diskFile:hover,
+.diskFile button:hover:not(:disabled),
+.diskHistory details:hover {
+  background: var(--panel);
+}
+.diskFile {
+  display: grid;
+  grid-template-columns: 24px auto;
+  gap: 6px;
+  align-items: center;
+  height: 54px;
+  padding-left: 9px;
+}
+.diskFile input {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+.diskFile button {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(90px, 21%) minmax(102px, 18%) 15px;
+  gap: 12px;
+  background: none;
+  height: 100%;
+  padding: 0 9px 0 0;
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+}
+.diskFile b {
+  display: block;
+  color: var(--text);
+  font-weight: 520;
+}
+.diskFile button > span:nth-child(3) {
+  text-align: right;
+  color: var(--soft);
+  font-weight: 520;
+}
+.diskFile.checked,
+.diskFile.checked button:hover:not(:disabled) {
+  background: var(--tint);
+}
+.diskFile .diskCan {
+  color: var(--accent);
+}
+.diskMore {
+  display: flex;
+  margin: 10px auto;
+}
+.diskHistory details {
+  font-size: 12px;
+  padding: 11px;
+  height: auto;
+}
+.diskHistory details > div {
+  margin-top: 9px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.disk > footer {
+  border-top: 1px solid var(--line);
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 11px;
+  padding-top: 7px;
+}
+.disk > footer button {
+  background: none;
+  color: var(--soft);
+}
+.disk > footer i.enabled {
+  background: var(--good);
+}
+.diskPolicy .field > span {
+  width: auto;
+  flex: 1;
+}
+.diskPolicy .field > div {
+  flex: 0 0 110px;
+  justify-content: flex-end;
+}
+.diskPolicy .field .num span {
+  display: none;
+}
+.diskFacts .field > span {
+  width: 38%;
+}
+.diskFacts .field > div {
+  display: block;
+  text-align: right;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.diskFacts p,
+.diskFacts strong,
+.diskFacts small,
+.diskReviewGroup p,
+.diskReviewGroup b,
+.diskReviewGroup span {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.diskFacts hr {
+  margin: 4px 0;
+}
+.diskMarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.diskMarks span {
+  font-size: 11px;
+  color: var(--soft);
+  padding: 3px 7px;
+  background: var(--field);
+  border-radius: 4px;
+}
+dialog.diskReview {
+  width: 670px;
+}
+.diskReview footer span,
+.diskReview .warn,
+.diskReviewGroup p,
+.diskCheck {
+  font-size: 12px;
+}
+.diskReview .warn {
+  margin: 0 0 16px;
+}
+.diskReviewGroup + .diskReviewGroup {
+  margin-top: 20px;
+}
+.diskReviewGroup h4 {
+  font-size: 13px;
+  margin: 0;
+}
+.diskReviewGroup p {
+  margin: 5px 0 9px;
+  color: var(--soft);
+}
+.diskCheck {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--surface);
+  gap: 3px 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.diskCheck span {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 11px;
+}
+@container disk (max-width:800px) {
+  .diskSummary {
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .diskSummary > button {
+    padding: 4px;
+    margin-inline: -4px 2px;
+  }
+  .diskSummary > button > span,
+  .diskSummary > button small {
+    font-size: 11px;
+  }
+  .diskTabs {
+    gap: 1px;
+  }
+  .diskLegend {
+    gap: 4px;
+    padding: 7px 0 13px;
+  }
+  .diskLegend button {
+    font-size: 10.5px;
+    gap: 4px;
+    padding-inline: 1px;
+  }
+  .diskGroup {
+    height: 38px;
+  }
+  .diskGroup,
+  .diskFile button {
+    gap: 9px;
+  }
+  .diskTools {
+    gap: 6px;
+    height: 42px;
+  }
+  .diskTools select {
+    max-width: 128px;
+  }
+}
+@media (max-height: 740px) {
+  .diskSummary {
+    margin-bottom: 11px;
+  }
+  .diskChart {
+    height: 15px;
+  }
+  .diskLegend {
+    padding: 6px 0 11px;
+  }
+  .diskTabs button:not(.icon) {
+    height: 32px;
+  }
+  .diskTools {
+    height: 42px;
+    padding: 7px 0;
+  }
+}

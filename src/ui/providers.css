@@ -1,0 +1,87 @@
+.providerBar {
+  flex: none;
+  min-width: 0;
+  padding: 5px 9px;
+  gap: 6px;
+}
+.providerBar select {
+  width: 0;
+  flex: 1;
+  font-size: 12px;
+}
+.providerBar button {
+  max-width: 46%;
+  overflow: hidden;
+}
+.apiSummary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.apiMeter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.apiMeter b {
+  font-size: 20px;
+  display: block;
+  font-weight: 550;
+}
+.apiSummary progress {
+  accent-color: var(--action);
+  width: 100%;
+  height: 8px;
+}
+.apiSummary .apiLog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.apiLog > :last-child {
+  grid-column: 1/-1;
+}
+.apiSummary summary {
+  cursor: pointer;
+}
+.budgetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.budgetInput {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.budgetInput input {
+  width: 84px;
+  text-align: right;
+}
+.apiSettings .field input {
+  width: 100%;
+}
+.apiSettings .ok {
+  color: var(--good);
+}
+.apiSettings .warn {
+  overflow-wrap: anywhere;
+}
+.apiSummary h3,
+.apiSettings .row h4 {
+  margin: 0;
+}
+.chat .handoff {
+  padding: 0 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
